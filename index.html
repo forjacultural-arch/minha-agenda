@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#141210">
+    <meta name="description" content="Sua rotina e seus compromissos, no seu tempo.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+    <title>Minha agenda</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Minha agenda, início"><span class="brand-mark">m</span><span>minha agenda</span></a>
+        <nav class="tabs" aria-label="Navegação principal">
+          <button data-view="day" class="tab active">Dia</button>
+          <button data-view="week" class="tab">Semana</button>
+          <button data-view="routine" class="tab">Rotina</button>
+          <button data-view="events" class="tab">Eventos</button>
+        </nav>
+        <button class="icon-button settings-button" id="settings-button" aria-label="Configurações" title="Configurações">☼</button>
+      </header>
+      <main id="main-content" tabindex="-1"></main>
+      <button class="add-button" id="add-button" aria-label="Criar evento" title="Novo evento">+</button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="reminder-layer" id="reminder-layer" aria-live="polite"></div>
+    </div>
+    <dialog id="editor-dialog" class="editor-dialog"></dialog>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
