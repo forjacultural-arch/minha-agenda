@@ -4,6 +4,11 @@ const main = $("#main-content");
 const dialog = $("#editor-dialog");
 const APP_BASE = new URL(".", import.meta.url);
 const assetUrl = (path) => new URL(path, APP_BASE).href;
+const DEFAULT_SUPABASE_CONFIG = {
+  url: "https://sdcymjdyhfntgljlwgcs.supabase.co",
+  anonKey: "sb_publishable_r_2c6W-D_6o1vmkCRi4Hqw_DXfW29Zo",
+  vapidPublicKey: "",
+};
 const DAYS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 const SHORT_DAYS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 const COLORS = [
@@ -876,7 +881,7 @@ window.addEventListener("online", () => {
 window.addEventListener("offline", () => toast("Você está offline. Suas alterações ficam salvas neste aparelho."));
 
 function boot() {
-  try { state.config = JSON.parse(localStorage.getItem(configKey()) || "null"); } catch { state.config = null; }
+  try { state.config = JSON.parse(localStorage.getItem(configKey()) || "null") || DEFAULT_SUPABASE_CONFIG; } catch { state.config = DEFAULT_SUPABASE_CONFIG; }
   try { state.session = JSON.parse(localStorage.getItem(sessionKey()) || "null"); } catch { state.session = null; }
   state.account = state.session?.user?.id || null;
   state.data = loadLocal();

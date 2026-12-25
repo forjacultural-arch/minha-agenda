@@ -16,8 +16,8 @@ Abra `http://localhost:4173`. Os dados locais ficam no armazenamento do navegado
 
 1. Crie um projeto Supabase e execute `supabase/schema.sql` no SQL Editor.
 2. Em Authentication, habilite confirmação de e-mail e, se quiser, o provedor Google. Configure a URL de redirecionamento OAuth para a URL pública do app.
-3. Na agenda, abra **Configurações → Configurar conexão** e informe a URL do projeto e a chave pública `anon` (nunca use a `service_role` no navegador).
-4. Use **Entrar ou criar conta**. A política RLS limita cada linha ao `auth.uid()` correspondente.
+3. A URL do projeto e a chave pública `anon`/`publishable` informadas pelo proprietário já vêm pré-configuradas no app publicado. Elas são públicas por projeto e podem ser usadas pelo navegador; nunca use a `service_role` nele.
+4. Execute `supabase/schema.sql` no SQL Editor para criar as tabelas e políticas. Depois use **Entrar ou criar conta**. A política RLS limita cada linha ao `auth.uid()` correspondente.
 
 O conteúdo inteiro da agenda do usuário é salvo em uma linha JSON. Alterações são salvas localmente e sincronizadas quando há conexão; uma versão remota mais recente prevalece ao entrar em outro aparelho, enquanto edições locais com data mais nova são enviadas.
 
